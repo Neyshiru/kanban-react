@@ -13,6 +13,10 @@ const router = createBrowserRouter([
     element: <Layout />,
     children: [
       {
+        index: true,
+        element: <Navigate to={localStorage.getItem('guest') === 'true' ? '/app' : '/login'} replace />
+      },
+      {
         element: <ProtectedRoute />,
         children: [
           { path: '/app', element: <KanbanBoard /> },
